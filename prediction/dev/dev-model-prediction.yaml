@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-model-prediction
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: dev-model-prediction
+  template:
+    metadata:
+      labels:
+        app: dev-model-prediction
+    spec:
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 1000
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - image: ${{vars.DOCKER_HUB_NAMESPACE}}/${{vars.DOCKER_HUB_REPOSITORY}}:ARTIFACT_NAME_main_git_sha
+          name: model-prediction

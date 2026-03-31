@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: staging-model-prediction
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: staging-model-prediction
+  template:
+    metadata:
+      labels:
+        app: staging-model-prediction
+    spec:
+      containers:
+      - image: ${{vars.DOCKER_HUB_NAMESPACE}}/${{vars.DOCKER_HUB_REPOSITORY}}:ARTIFACT_NAME_stage_git_sha
+        name: model-prediction
+      imagePullSecrets:
+        - name: regcred
